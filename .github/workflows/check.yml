@@ -1,0 +1,45 @@
+# Installs what people install, on every change to the tap. Written by scripts/release-homebrew.sh.
+name: check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      TAP: andrewboryk/tap
+    steps:
+      - name: Put Homebrew on the PATH (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          [ -x /home/linuxbrew/.linuxbrew/bin/brew ] || NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - run: brew update --quiet
+      - name: Command line
+        run: |
+          brew install "$TAP/agent-empire-cli"
+          brew test "$TAP/agent-empire-cli"
+          agent-empire --version
+      - name: Mac app
+        if: matrix.os == 'macos-15'
+        run: |
+          brew install --cask "$TAP/agent-empire"
+          spctl --assess --verbose "/Applications/Agent Empire.app"
+          brew uninstall --cask agent-empire
+          test ! -e "/Applications/Agent Empire.app"
+      - name: Homebrew's own checks
+        if: matrix.os == 'macos-15'
+        run: |
+          brew trust "$TAP"
+          brew style "$TAP"
+          brew audit --formula --online "$TAP/agent-empire-cli"
+          brew audit --cask --online "$TAP/agent-empire"

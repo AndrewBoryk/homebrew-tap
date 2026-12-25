@@ -1,7 +1,6 @@
 class AgentEmpireCli < Formula
   desc "Usage tracker for Claude Code, Codex and other coding agents"
   homepage "https://agentempire.codes"
-  version "0.6.0"
   license "Apache-2.0"
 
   on_macos do

@@ -36,9 +36,16 @@ jobs:
           spctl --assess --verbose "/Applications/Agent Empire.app"
           brew uninstall --cask agent-empire
           test ! -e "/Applications/Agent Empire.app"
-      - name: Homebrew's own checks
-        if: matrix.os == 'macos-15'
-        run: |
+  audit:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      TAP: andrewboryk/tap
+    steps:
+      - run: brew update --quiet
+      - run: |
+          brew tap "$TAP"
           brew trust "$TAP"
           brew style "$TAP"
           brew audit --formula --online "$TAP/agent-empire-cli"

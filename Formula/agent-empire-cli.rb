@@ -5,23 +5,23 @@ class AgentEmpireCli < Formula
 
   on_macos do
     on_arm do
-      url "https://registry.npmjs.org/@agent-empire/cli-darwin-arm64/-/cli-darwin-arm64-0.6.0.tgz"
-      sha256 "112d39fc2d940493ff3d64284687afa6d94de40adacab30cf96ed9b38eae4891"
+      url "https://registry.npmjs.org/@agent-empire/cli-darwin-arm64/-/cli-darwin-arm64-0.6.1.tgz"
+      sha256 "ad1e194c991a3915d995ff33e7329c920b337bb12a51ca326cda4c18731ababb"
     end
     on_intel do
-      url "https://registry.npmjs.org/@agent-empire/cli-darwin-x64/-/cli-darwin-x64-0.6.0.tgz"
-      sha256 "7a023e6b5016d3a00c1261ef65459a570243aa1085232d29d1a41be4c20de794"
+      url "https://registry.npmjs.org/@agent-empire/cli-darwin-x64/-/cli-darwin-x64-0.6.1.tgz"
+      sha256 "a70ac271757c194f0888e8414f825848c36ce8e0a8b9c01708c66daeb698c41a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://registry.npmjs.org/@agent-empire/cli-linux-arm64/-/cli-linux-arm64-0.6.0.tgz"
-      sha256 "d521d2e6983723b8fc38fa73320bd280854761aabc6f2f37b3c0d5cd646c7dfe"
+      url "https://registry.npmjs.org/@agent-empire/cli-linux-arm64/-/cli-linux-arm64-0.6.1.tgz"
+      sha256 "fca9b1b121a2094a785eaa6c7f379bdbaef8e8df9ed3cab081d308078b1e1395"
     end
     on_intel do
-      url "https://registry.npmjs.org/@agent-empire/cli-linux-x64/-/cli-linux-x64-0.6.0.tgz"
-      sha256 "8326dae5e6e7387626dff0ce1f40c2f5e438feb3bd6fff9ddc83c1dd5ee5b809"
+      url "https://registry.npmjs.org/@agent-empire/cli-linux-x64/-/cli-linux-x64-0.6.1.tgz"
+      sha256 "1fd1a33c59f1f368d75238bd06b5fa0121d3008417ea388209654a1506f94c32"
     end
   end
 

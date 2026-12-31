@@ -1,6 +1,6 @@
 cask "agent-empire" do
-  version "0.4.2"
-  sha256 "d1ee408b9ce62cf8c6063b56770412e66e3c5389859aa8c86cc11dfab9a4a9f0"
+  version "0.5.0"
+  sha256 "6d8090cfd3206c7072b8f65d158aea3181376e9147828cc2e0d1282532ae3b23"
 
   url "https://github.com/AndrewBoryk/agent-empire-releases/releases/download/mac-v#{version}/AgentEmpire.dmg",
       verified: "github.com/AndrewBoryk/agent-empire-releases/"
